@@ -6,36 +6,33 @@
   <meta name="description" content="Yatin Jangra - 1st Year B.Tech AI & ML Student | Python Backend Developer. Creator of JARVIS Voice Assistant, Nova AI, and Lord Krishna Boutique Backend." />
   <title>Yatin Jangra | AI & Python Backend Developer</title>
 
-  <!-- Google Fonts: Inter, Plus Jakarta Sans, Space Grotesk & Fira Code -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Font Awesome Icons -->
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Stylesheet -->
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Ambient Particle Canvas -->
+
   <canvas id="bg-canvas"></canvas>
 
-  <!-- Ambient Ceiling Light Cone (Lights up smoothly in Light Mode) -->
+ 
   <div class="ceiling-lamp-glow" id="ceiling-lamp-glow"></div>
 
-  <!-- ===================================================================
-       ULTRA-REALISTIC HANGING LAMP PULL-CORD SWITCH
-       Turned Walnut & Brass Acorn Fob with Dynamic SVG String & Spring Physics
-       =================================================================== -->
+
   <div class="hanging-pull-cord" id="pull-cord" role="button" tabindex="0" aria-label="Pull lamp cord to toggle Dark / Light mode">
-    <!-- Ceiling Mount (Brass / Brushed Steel Rosette) -->
+
     <div class="cord-ceiling-mount">
       <div class="mount-plate"></div>
       <div class="mount-bezel"></div>
     </div>
 
-    <!-- The SVG Dynamic Cord (Bends and stretches in real-time) -->
+    
     <svg class="cord-svg" id="cord-svg" viewBox="0 0 60 240" preserveAspectRatio="none">
       <defs>
         <filter id="cord-shadow" x="-50%" y="-10%" width="200%" height="130%">
@@ -48,11 +45,10 @@
           <stop offset="100%" stop-color="#44403c" />
         </linearGradient>
       </defs>
-      <!-- Dynamic Bezier path representing the cord -->
+
       <path id="cord-line" d="M 30 0 Q 30 65 30 130" stroke="url(#cord-metal-grad)" stroke-width="2.2" stroke-linecap="round" filter="url(#cord-shadow)"/>
     </svg>
 
-    <!-- The 3D Acorn Pull Fob (Lathe-turned Walnut & Brass) -->
     <div class="cord-knob" id="cord-knob">
       <div class="knob-ferrule"></div>
       <div class="knob-wood-body">
@@ -63,13 +59,11 @@
       <div class="knob-lamp-glow"></div>
     </div>
 
-    <!-- Floating Pull Tooltip -->
     <span class="cord-tooltip" id="cord-tooltip">
       <i class="fa-solid fa-arrows-up-down"></i> Pull
     </span>
   </div>
 
-  <!-- Fixed Navigation Bar -->
   <header class="header">
     <div class="nav-container">
       <a href="#hero" class="logo">
@@ -86,7 +80,6 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- Also accessible via button in navbar -->
         <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme" title="Switch Theme (or pull the string on the right!)">
           <i class="fa-solid fa-moon moon-icon"></i>
           <i class="fa-solid fa-sun sun-icon"></i>
@@ -108,9 +101,7 @@
   </header>
 
   <main>
-    <!-- ===================================================================
-         HERO SECTION ("Hi, I'm Yatin. I am a [Pill Badge]" from Video)
-         =================================================================== -->
+ 
     <section id="hero" class="hero-section">
       <div class="hero-container">
         <div class="hero-text-col">
@@ -175,7 +166,6 @@
               <span class="portrait-status">2026 FRESHMAN</span>
             </div>
 
-            <!-- REAL DEVELOPER PHOTO -->
             <div class="portrait-photo-container">
               <div class="photo-ambient-glow"></div>
               <div class="photo-frame">
@@ -215,9 +205,7 @@
     </section>
 
 
-    <!-- ===================================================================
-         REALISTIC 3D INTERACTIVE DOORS ("Magic happens behind the doors")
-         =================================================================== -->
+
     <section id="doors-section" class="doors-section">
       <div class="section-container">
         <div class="doors-header">
@@ -228,7 +216,7 @@
         </div>
 
         <div class="doors-stage">
-          <!-- Door 1: JARVIS Voice AI -->
+      
           <div class="door-wrapper" data-door="1" data-project="jarvis">
             <div class="door-casing">
               <div class="door-frame">
@@ -290,7 +278,6 @@
             </div>
           </div>
 
-          <!-- Door 2: Nova AI Multimodal -->
           <div class="door-wrapper" data-door="2" data-project="nova">
             <div class="door-casing">
               <div class="door-frame">
@@ -352,7 +339,6 @@
             </div>
           </div>
 
-          <!-- Door 3: Lord Krishna Boutique Backend -->
           <div class="door-wrapper" data-door="3" data-project="boutique">
             <div class="door-casing">
               <div class="door-frame">
@@ -414,7 +400,7 @@
             </div>
           </div>
 
-          <!-- Door 4: Backend Arsenal & Computer Vision -->
+          
           <div class="door-wrapper" data-door="4" data-project="backend">
             <div class="door-casing">
               <div class="door-frame">
@@ -493,7 +479,7 @@
           <div class="section-line"></div>
         </div>
 
-        <!-- Project 1: JARVIS -->
+    
         <div class="project-showcase-card" id="project-jarvis">
           <div class="showcase-left">
             <div class="showcase-tag-row">
@@ -584,7 +570,7 @@
           </div>
         </div>
 
-        <!-- Project 2: NOVA AI -->
+        
         <div class="project-showcase-card reverse" id="project-nova">
           <div class="showcase-left">
             <div class="showcase-tag-row">
@@ -751,7 +737,7 @@
       </div>
     </section>
 
-    <!-- EXCLUSIVE YEAR 2026 SECTION -->
+   
     <section id="time-machine" class="time-machine-section">
       <div class="section-container">
         <div class="time-header">
@@ -802,7 +788,7 @@
       </div>
     </section>
 
-    <!-- TECHNICAL BACKEND SKILLS ARSENAL -->
+  
     <section id="skills" class="skills-section">
       <div class="section-container">
         <div class="section-title-wrap">
@@ -903,7 +889,7 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE CLI TERMINAL -->
+
     <section id="cli-terminal" class="terminal-section">
       <div class="section-container">
         <div class="section-title-wrap">
@@ -937,7 +923,7 @@
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+   
     <section id="contact" class="contact-section">
       <div class="section-container">
         <div class="contact-box">
@@ -995,14 +981,12 @@
     </section>
   </main>
 
-  <!-- ===================================================================
-       PROJECT DEEP-DIVE MODAL DOSSIER (Opened when clicking inside doors)
-       =================================================================== -->
+ 
   <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-dialog">
       <div class="modal-container">
-        <!-- Top Window Header with OS Traffic Dots & Breadcrumbs -->
+ 
         <div class="modal-topbar">
           <div class="modal-traffic-dots">
             <span class="dot red" id="modal-close-dot" title="Close Modal"></span>
@@ -1023,12 +1007,12 @@
           </div>
         </div>
 
-        <!-- Project Modal Content (Populated dynamically by script.js) -->
+
         <div class="modal-body" id="modal-body">
-          <!-- Dynamically populated -->
+ 
         </div>
 
-        <!-- Modal Bottom Bar with Navigation & Actions -->
+        
         <div class="modal-footer">
           <div class="modal-nav-group">
             <button type="button" class="modal-nav-btn" id="modal-prev-btn" title="Previous Project">
@@ -1053,7 +1037,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-container">
       <div class="f-left">
