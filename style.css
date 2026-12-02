@@ -1,11 +1,4 @@
-/* ===================================================================
-   YATIN JANGRA PORTFOLIO - MODERN BACKEND DEVELOPER & REALISTIC DOORS
-   Theme: Supports Dark & Light (White) Mode with Seamless Toggle
-   =================================================================== */
 
-/* -------------------------------------------------------------------
-   1. COLOR SYSTEM & CSS VARIABLES (Dark & Warm Light Mode like Video)
-   ------------------------------------------------------------------- */
 :root, [data-theme="dark"] {
   --bg-deep: #07090e;
   --bg-main: #0c1017;
@@ -30,7 +23,6 @@
   
   --canvas-opacity: 0.55;
 
-  /* Door Colors (Rich Architectural Tones) */
   --door-blue-1: #1e3a8a;
   --door-blue-2: #0f172a;
   --door-gold-1: #b45309;
@@ -42,14 +34,12 @@
   --door-frame-bg: #090d15;
   --door-frame-border: #1e293b;
 
-  /* Pull Cord Theme Colors */
   --cord-string-color: #94a3b8;
   --cord-knob-bg: linear-gradient(180deg, #d97706 0%, #78350f 100%);
   --cord-knob-border: #fef08a;
 }
 
 [data-theme="light"] {
-  /* Warm creamy off-white background matching the video */
   --bg-deep: #faf8f5;
   --bg-main: #ffffff;
   --bg-surface: #f3efe8;
