@@ -713,36 +713,6 @@ const PROJECT_DOSSIERS = {
         desc: 'Opens web services, searches YouTube, plays music, adjusts master audio volume, takes screenshots, locks the workstation, and captures webcam frames.'
       }
     ],
-    codeSnippet: `<span class="kw">import</span> speech_recognition <span class="kw">as</span> sr
-<span class="kw">import</span> pyautogui, pyperclip, json
-<span class="kw">from</span> groq <span class="kw">import</span> Groq
-<span class="kw">from</span> elevenlabs.client <span class="kw">import</span> ElevenLabs
-
-<span class="com"># Initializing ElevenLabs & Groq High-Speed APIs</span>
-eleven_client = ElevenLabs(api_key=<span class="str">"YOUR_ELEVENLABS_KEY"</span>)
-groq_client = Groq(api_key=<span class="str">"YOUR_GROQ_API_KEY"</span>)
-
-<span class="kw">def</span> <span class="fn">voice_typing_mode</span>(recognizer, mic):
-    <span class="fn">speak</span>(<span class="str">"Voice typing activated. Dictate your text."</span>)
-    <span class="kw">while</span> <span class="kw">True</span>:
-        audio = recognizer.listen(mic, phrase_time_limit=<span class="num">8</span>)
-        text = recognizer.recognize_google(audio).lower()
-        <span class="kw">if</span> <span class="str">"stop typing"</span> <span class="kw">in</span> text:
-            <span class="fn">speak</span>(<span class="str">"Voice typing deactivated."</span>)
-            <span class="kw">break</span>
-        pyperclip.copy(text + <span class="str">" "</span>)
-        pyautogui.hotkey(<span class="str">"ctrl"</span>, <span class="str">"v"</span>)
-
-<span class="kw">def</span> <span class="fn">ask_groq_rolling_context</span>(prompt, history_path=<span class="str">"history.json"</span>):
-    history = <span class="fn">load_history</span>(history_path)[-<span class="num">10</span>:]  <span class="com"># 10-message rolling window</span>
-    history.append({<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: prompt})
-    response = groq_client.chat.completions.create(
-        model=<span class="str">"llama-3.3-70b-versatile"</span>,
-        messages=history
-    )
-    answer = response.choices[<span class="num">0</span>].message.content
-    <span class="fn">save_history</span>(history, history_path)
-    <span class="kw">return</span> answer`,
     techChips: ['Python 3.11', 'SpeechRecognition', 'ElevenLabs Flash TTS', 'pyttsx3', 'Groq API', 'PyAutoGUI', 'Pyperclip', 'history.json', 'Windows Automation'],
     githubUrl: 'https://github.com/yatin341'
   },
@@ -790,28 +760,6 @@ groq_client = Groq(api_key=<span class="str">"YOUR_GROQ_API_KEY"</span>)
         desc: 'Transforms static images into animated video clips with custom camera trajectories and style transfer.'
       }
     ],
-    codeSnippet: `<span class="kw">import</span> torch, requests, scipy.io.wavfile
-<span class="kw">from</span> transformers <span class="kw">import</span> AutoProcessor, MusicgenForConditionalGeneration
-
-<span class="com"># Hardware Acceleration: Targeting NVIDIA CUDA GPU</span>
-device = <span class="str">"cuda"</span> <span class="kw">if</span> torch.cuda.is_available() <span class="kw">else</span> <span class="str">"cpu"</span>
-processor = AutoProcessor.from_pretrained(<span class="str">"facebook/musicgen-small"</span>)
-model = MusicgenForConditionalGeneration.from_pretrained(<span class="str">"facebook/musicgen-small"</span>).to(device)
-
-<span class="kw">def</span> <span class="fn">generate_local_music</span>(prompt: str, output_path=<span class="str">"generated_music.wav"</span>):
-    inputs = processor(text=[prompt], padding=<span class="kw">True</span>, return_tensors=<span class="str">"pt"</span>).to(device)
-    <span class="kw">with</span> torch.no_grad():
-        audio_values = model.generate(**inputs, max_new_tokens=<span class="num">256</span>)
-    sampling_rate = model.config.audio_encoder.sampling_rate
-    scipy.io.wavfile.write(output_path, rate=sampling_rate, data=audio_values[<span class="num">0</span>, <span class="num">0</span>].cpu().numpy())
-    <span class="kw">return</span> output_path
-
-<span class="kw">def</span> <span class="fn">generate_cloudflare_flux</span>(prompt: str, account_id, api_token):
-    url = f<span class="str">"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"</span>
-    headers = {<span class="str">"Authorization"</span>: f<span class="str">"Bearer {api_token}"</span>}
-    res = requests.post(url, headers=headers, json={<span class="str">"prompt"</span>: prompt})
-    <span class="kw">with</span> open(<span class="str">"generated_image.png"</span>, <span class="str">"wb"</span>) <span class="kw">as</span> f:
-        f.write(res.content)`,
     techChips: ['Python', 'PyTorch (CUDA)', 'Meta MusicGen Small', 'Groq GPT-OSS-20B', 'Cloudflare Workers AI', 'FLUX 2 Klein', 'Magic Hour API', 'Transformers', 'SciPy Audio'],
     githubUrl: 'https://github.com/yatin341'
   },
@@ -859,58 +807,6 @@ model = MusicgenForConditionalGeneration.from_pretrained(<span class="str">"face
         desc: 'Database host, user, password, and port are securely decoupled from application source code via python-dotenv.'
       }
     ],
-    codeSnippet: `<span class="kw">from</span> flask <span class="kw">import</span> Flask, request, jsonify, render_template
-<span class="kw">import</span> mysql.connector, re, os
-<span class="kw">from</span> dotenv <span class="kw">import</span> load_dotenv
-
-load_dotenv()
-app = Flask(__name__)
-
-<span class="kw">def</span> <span class="fn">get_db_connection</span>():
-    <span class="kw">return</span> mysql.connector.connect(
-        host=os.getenv(<span class="str">"DB_HOST"</span>, <span class="str">"localhost"</span>),
-        user=os.getenv(<span class="str">"DB_USER"</span>, <span class="str">"root"</span>),
-        password=os.getenv(<span class="str">"DB_PASSWORD"</span>, <span class="str">""</span>),
-        database=os.getenv(<span class="str">"DB_NAME"</span>, <span class="str">"lord_krishna_boutique"</span>)
-    )
-
-<span class="kw">def</span> <span class="fn">init_db</span>():
-    conn = <span class="fn">get_db_connection</span>()
-    cursor = conn.cursor()
-    cursor.execute(<span class="str">"""
-        CREATE TABLE IF NOT EXISTS bookings (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            name VARCHAR(100) NOT NULL,
-            phone VARCHAR(15) NOT NULL,
-            service VARCHAR(50) NOT NULL,
-            booking_date DATE NOT NULL,
-            price DECIMAL(10, 2),
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """</span>)
-    conn.commit()
-    conn.close()
-
-@app.route(<span class="str">"/book"</span>, methods=[<span class="str">"POST"</span>])
-<span class="kw">def</span> <span class="fn">book_appointment</span>():
-    data = request.form
-    phone = data.get(<span class="str">"phone"</span>, <span class="str">""</span>)
-    <span class="kw">if not</span> re.match(<span class="str">r"^[6-9]\\d{9}$"</span>, phone):
-        <span class="kw">return</span> jsonify({<span class="str">"error"</span>: <span class="str">"Invalid 10-digit Indian phone number"</span>}), <span class="num">400</span>
-    
-    <span class="com"># Dynamic pricing calculation</span>
-    pricing = {<span class="str">"Suit Stitching"</span>: <span class="num">800</span>, <span class="str">"Lehenga Stitching"</span>: <span class="num">2500</span>, <span class="str">"Bridal Wear"</span>: <span class="num">5000</span>}
-    price = pricing.get(data.get(<span class="str">"service"</span>), <span class="num">1000</span>)
-    
-    conn = <span class="fn">get_db_connection</span>()
-    cursor = conn.cursor()
-    cursor.execute(
-        <span class="str">"INSERT INTO bookings (name, phone, service, booking_date, price) VALUES (%s, %s, %s, %s, %s)"</span>,
-        (data[<span class="str">"name"</span>], phone, data[<span class="str">"service"</span>], data[<span class="str">"date"</span>], price)
-    )
-    conn.commit()
-    conn.close()
-    <span class="kw">return</span> jsonify({<span class="str">"status"</span>: <span class="str">"success"</span>, <span class="str">"estimated_price"</span>: price})`,
     techChips: ['Python (Flask)', 'MySQL Database', 'Relational Schemas', 'REST API Routing', 'Validation Engine', 'python-dotenv', 'SQL Indexing'],
     githubUrl: 'https://github.com/yatin341'
   },
@@ -958,33 +854,7 @@ app = Flask(__name__)
         desc: 'Dedicated to server logic, security headers, relational databases, clean modular Python architecture, and zero frontend bloat.'
       }
     ],
-    codeSnippet: `<span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI, HTTPException
-<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel, Field
-<span class="kw">import</span> cv2, torch
-
-app = FastAPI(title=<span class="str">"Yatin Backend Engine"</span>, version=<span class="str">"2026.1"</span>)
-
-<span class="kw">class</span> <span class="fn">VisionTaskPayload</span>(BaseModel):
-    task_name: str = Field(..., example=<span class="str">"face_detection"</span>)
-    confidence_threshold: float = Field(<span class="num">0.85</span>, ge=<span class="num">0.0</span>, le=<span class="num">1.0</span>)
-
-@app.get(<span class="str">"/status"</span>)
-<span class="kw">async def</span> <span class="fn">get_system_status</span>():
-    cuda_status = torch.cuda.is_available()
-    device_name = torch.cuda.get_device_name(<span class="num">0</span>) <span class="kw">if</span> cuda_status <span class="kw">else</span> <span class="str">"CPU Only"</span>
-    <span class="kw">return</span> {
-        <span class="str">"developer"</span>: <span class="str">"Yatin Jangra"</span>,
-        <span class="str">"role"</span>: <span class="str">"Python Backend Developer"</span>,
-        <span class="str">"year"</span>: <span class="num">2026</span>,
-        <span class="str">"cuda_available"</span>: cuda_status,
-        <span class="str">"active_device"</span>: device_name
-    }
-
-@app.post(<span class="str">"/vision/process"</span>)
-<span class="kw">async def</span> <span class="fn">process_vision_frame</span>(payload: VisionTaskPayload):
-    face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + <span class="str">"haarcascade_frontalface_default.xml"</span>)
-    <span class="kw">return</span> {<span class="str">"status"</span>: <span class="str">"ready"</span>, <span class="str">"classifier_loaded"</span>: <span class="kw">not</span> face_cascade.empty()}`,
-    techChips: ['Python 3.11+', 'FastAPI', 'Uvicorn ASGI', 'OpenCV (cv2)', 'PyTorch Tensors', 'CUDA GPU', 'Pydantic', 'MySQL', 'Git & Linux'],
+    techChips: ['Python 3.11+', 'FastAPI', 'Uvicorn ASGI', 'OpenCV (cv2)', 'PyTorch Tensors', 'CUDA GPU', 'Pydantic', 'MySQL', 'Git '],
     githubUrl: 'https://github.com/yatin341'
   }
 };
