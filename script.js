@@ -1,39 +1,30 @@
-/* ===================================================================
-   YATIN JANGRA PORTFOLIO - JAVASCRIPT LOGIC
-   Features: Hanging Pull Cord Switcher, Role Pill Flip, 3D Doors, CLI
-   =================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Hanging Pull Cord & Theme Switcher (Dark & Warm Light Mode)
+
   initPullCordThemeSwitch();
 
-  // 2. Role Pill Flip (Hero)
+
   initRolePill();
 
-  // 3. Realistic 3D Doors Interaction
+
   initDoors();
 
-  // 4. Project Details Modal (Opens when clicking inside doors)
+
   initProjectModal();
 
-  // 5. Interactive CLI Terminal
+
   initCliTerminal();
 
-  // 6. Canvas Particles
+
   initCanvas();
 
-  // 7. Copy Email Handler
   initCopyEmail();
 
-  // 8. Mobile Navigation Toggle
+
   initMobileNav();
 });
 
-/* -------------------------------------------------------------------
-   1. Ultra-Realistic Hanging Pull-Cord Theme Switcher
-      Features: Real-time SVG string deformation, spring & pendulum physics,
-      dual-tone mechanical switch audio, drag & tap support, no focus box.
-   ------------------------------------------------------------------- */
+
 function initPullCordThemeSwitch() {
   const pullCord = document.getElementById('pull-cord');
   const cordLine = document.getElementById('cord-line');
@@ -43,11 +34,10 @@ function initPullCordThemeSwitch() {
 
   if (!pullCord || !cordLine || !cordKnob) return;
 
-  // Retrieve saved theme or default to dark
   const savedTheme = localStorage.getItem('yatin_theme') || 'dark';
   root.setAttribute('data-theme', savedTheme);
 
-  // High-fidelity mechanical switch audio generator (Web Audio API)
+
   function playMechanicalClick(isRelease = false) {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -55,7 +45,7 @@ function initPullCordThemeSwitch() {
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
 
-      // 1. Sharp metallic spring snap transient (high frequency click)
+     
       const snapOsc = ctx.createOscillator();
       const snapGain = ctx.createGain();
       const snapFilter = ctx.createBiquadFilter();
@@ -78,7 +68,7 @@ function initPullCordThemeSwitch() {
       snapOsc.start(now);
       snapOsc.stop(now + 0.03);
 
-      // 2. Resonant switch casing "thunk" (body resonance)
+      
       const thunkOsc = ctx.createOscillator();
       const thunkGain = ctx.createGain();
 
@@ -95,11 +85,11 @@ function initPullCordThemeSwitch() {
       thunkOsc.start(now);
       thunkOsc.stop(now + 0.06);
     } catch (e) {
-      // Audio might be suppressed before user interaction
+      
     }
   }
 
-  // Toggle Theme Function
+
   function toggleTheme() {
     const currentTheme = root.getAttribute('data-theme');
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
@@ -110,11 +100,11 @@ function initPullCordThemeSwitch() {
     }
   }
 
-  // Physics Simulation Constants
+
   const REST_X = 30;
   const REST_Y = 130;
-  const PULL_THRESHOLD = 42; // px down to trigger switch
-  const MAX_PULL_Y = 195;    // max downward stretch
+  const PULL_THRESHOLD = 42; 
+  const MAX_PULL_Y = 195;    
 
   let posX = REST_X;
   let posY = REST_Y;
@@ -126,48 +116,47 @@ function initPullCordThemeSwitch() {
   let startPointerY = 0;
   let animFrameId = null;
 
-  // Render SVG string curve and knob transform
+  
   function renderPosition(x, y) {
     posX = x;
     posY = y;
 
-    // Curved string: control point bends smoothly with lateral pull
+
     const ctrlX = 30 + (x - 30) * 0.35;
     const ctrlY = y * 0.52;
     cordLine.setAttribute('d', `M 30 0 Q ${ctrlX} ${ctrlY} ${x} ${y}`);
 
-    // Acorn Knob aligns with string angle
+
     const angleRad = Math.atan2(x - 30, y);
     const angleDeg = angleRad * (180 / Math.PI);
     cordKnob.style.transform = `translate(calc(-50% + ${x - 30}px), ${y}px) rotate(${angleDeg * 0.9}deg)`;
   }
 
-  // Initial draw
+
   renderPosition(REST_X, REST_Y);
 
-  // Damped Harmonic Spring & Pendulum Simulation Loop
   function startPhysicsLoop() {
     if (animFrameId) cancelAnimationFrame(animFrameId);
 
-    const springK = 0.20;   // Spring stiffness (elastic recoil)
-    const dampY = 0.78;     // Vertical damping
-    const gravityX = 0.07;  // Pendulum restoring force
-    const dampX = 0.93;     // Pendulum air resistance damping
+    const springK = 0.20; 
+    const dampY = 0.78;     
+    const gravityX = 0.07; 
+    const dampX = 0.93;     
 
     function step() {
-      // 1. Vertical spring force
+     
       const forceY = -springK * (posY - REST_Y);
       velY = (velY + forceY) * dampY;
       posY += velY;
 
-      // 2. Horizontal pendulum sway force
+      
       const forceX = -gravityX * (posX - REST_X);
       velX = (velX + forceX) * dampX;
       posX += velX;
 
       renderPosition(posX, posY);
 
-      // Check if settled
+  
       const settled =
         Math.abs(velY) < 0.03 &&
         Math.abs(posY - REST_Y) < 0.06 &&
@@ -187,7 +176,7 @@ function initPullCordThemeSwitch() {
     animFrameId = requestAnimationFrame(step);
   }
 
-  // Pointer Event Handlers (Mouse & Touch Dragging)
+  
   function onPointerDown(e) {
     isDragging = true;
     hasToggled = false;
@@ -209,23 +198,23 @@ function initPullCordThemeSwitch() {
     const deltaX = e.clientX - startPointerX;
     const deltaY = e.clientY - startPointerY;
 
-    // Apply lateral damping
+   
     let targetX = REST_X + deltaX * 0.35;
-    targetX = Math.max(10, Math.min(50, targetX)); // Clamp lateral deflection around REST_X (30)
+    targetX = Math.max(10, Math.min(50, targetX));
 
-    // Apply vertical elastic strain
+   
     let targetY = REST_Y;
     if (deltaY > 0) {
       targetY = REST_Y + Math.pow(deltaY, 0.86);
       targetY = Math.min(MAX_PULL_Y, targetY);
     } else {
-      targetY = REST_Y + deltaY * 0.15; // slight upward compression resistance
+      targetY = REST_Y + deltaY * 0.15; 
       targetY = Math.max(REST_Y - 8, targetY);
     }
 
     renderPosition(targetX, targetY);
 
-    // Trigger theme switch when pulled past threshold
+   
     if (targetY - REST_Y >= PULL_THRESHOLD && !hasToggled) {
       hasToggled = true;
       playMechanicalClick(false);
@@ -238,34 +227,29 @@ function initPullCordThemeSwitch() {
     isDragging = false;
     pullCord.classList.remove('is-pulling');
 
-    // Check if quick tap/click without dragging
     const distMoved = Math.hypot(e.clientX - startPointerX, e.clientY - startPointerY);
     if (!hasToggled && distMoved < 10) {
-      // Natural quick click pluck animation
       playMechanicalClick(false);
       toggleTheme();
-      velY = 25; // Downward recoil impulse
-      velX = (Math.random() - 0.5) * 8; // Gentle random sway
+      velY = 25;
+      velX = (Math.random() - 0.5) * 8; 
       startPhysicsLoop();
       return;
     }
 
     playMechanicalClick(true);
 
-    // Initial recoil velocity proportional to stretch
     velY = -(posY - REST_Y) * 0.35;
     velX = -(posX - REST_X) * 0.22;
 
     startPhysicsLoop();
   }
 
-  // Attach drag listeners
   pullCord.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
   window.addEventListener('pointercancel', onPointerUp);
 
-  // Navbar button also triggers pull cord animation
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       playMechanicalClick(false);
@@ -276,7 +260,6 @@ function initPullCordThemeSwitch() {
     });
   }
 
-  // Keyboard Accessibility (Enter or Space)
   pullCord.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -288,7 +271,6 @@ function initPullCordThemeSwitch() {
     }
   });
 
-  // Gentle hover sway when mouse enters
   pullCord.addEventListener('mouseenter', () => {
     if (!isDragging && !animFrameId) {
       velX = (Math.random() > 0.5 ? 1 : -1) * 3.5;
@@ -297,9 +279,7 @@ function initPullCordThemeSwitch() {
   });
 }
 
-/* -------------------------------------------------------------------
-   2. Role Pill Flip (Cycles backend roles like the video)
-   ------------------------------------------------------------------- */
+
 function initRolePill() {
   const pill = document.getElementById('role-pill');
   if (!pill) return;
@@ -330,9 +310,7 @@ function initRolePill() {
   }, 2600);
 }
 
-/* -------------------------------------------------------------------
-   Web Audio API Sound Effects (Zero External Files, 100% Reliable)
-   ------------------------------------------------------------------- */
+
 function playDoorSound(isOpen) {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -340,7 +318,7 @@ function playDoorSound(isOpen) {
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
 
-    // 1. Brass latch click
+   
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'triangle';
@@ -353,7 +331,6 @@ function playDoorSound(isOpen) {
     osc.start(now);
     osc.stop(now + 0.045);
 
-    // 2. Resonant wood hinge creak
     const woodOsc = ctx.createOscillator();
     const woodGain = ctx.createGain();
     woodOsc.type = 'sine';
@@ -375,7 +352,6 @@ function playModalOpenSound() {
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
 
-    // Harmonic double chime (C5 -> G5)
     const osc1 = ctx.createOscillator();
     const gain1 = ctx.createGain();
     osc1.type = 'sine';
@@ -400,13 +376,6 @@ function playModalOpenSound() {
   } catch (e) {}
 }
 
-/* -------------------------------------------------------------------
-   3. Realistic 3D Interactive Doors
-   Features:
-   - Click un-opened door -> Swings open with latch & hinge audio
-   - Click inside open door -> Opens deep-dive project details modal!
-   - Click inspect button -> Opens project modal
-   ------------------------------------------------------------------- */
 function initDoors() {
   const doorWrappers = document.querySelectorAll('.door-wrapper');
   const openAllBtn = document.getElementById('open-all-doors');
@@ -420,7 +389,6 @@ function initDoors() {
     const interior = wrapper.querySelector('.door-interior');
     const inspectBtn = wrapper.querySelector('.door-inspect-btn');
 
-    // 1. Direct click on interior chamber opens that project's modal
     if (interior) {
       interior.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -435,7 +403,6 @@ function initDoors() {
       });
     }
 
-    // 2. Direct click on inspect button opens project modal
     if (inspectBtn) {
       inspectBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -443,7 +410,6 @@ function initDoors() {
       });
     }
 
-    // 3. Click on the 3D Door Leaf toggles swing open/close
     if (doorLeaf) {
       doorLeaf.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -453,9 +419,7 @@ function initDoors() {
       });
     }
 
-    // 4. Click anywhere on wrapper
     wrapper.addEventListener('click', (e) => {
-      // If user clicked inside an already opened door wrapper, open modal!
       if (wrapper.classList.contains('opened')) {
         openProjectModal(projectId);
       } else {
@@ -480,9 +444,8 @@ function initDoors() {
   }
 }
 
-/* -------------------------------------------------------------------
-   4. Interactive CLI Terminal (Backend Focused)
-   ------------------------------------------------------------------- */
+
+
 function initCliTerminal() {
   const input = document.getElementById('cli-input');
   const output = document.getElementById('cli-output');
@@ -594,9 +557,7 @@ Specialization: Python Backend Engineering, Voice AI, APIs & MySQL databases.`,
   }
 }
 
-/* -------------------------------------------------------------------
-   5. Canvas Background Particles (Adapts to Light / Dark Mode)
-   ------------------------------------------------------------------- */
+
 function initCanvas() {
   const canvas = document.getElementById('bg-canvas');
   if (!canvas) return;
@@ -668,9 +629,7 @@ function initCanvas() {
   loop();
 }
 
-/* -------------------------------------------------------------------
-   6. Copy Email Handler
-   ------------------------------------------------------------------- */
+
 function initCopyEmail() {
   const copyBtn = document.getElementById('copy-email-btn');
   const email = 'yatinjangra97@gmail.com';
@@ -687,9 +646,7 @@ function initCopyEmail() {
   });
 }
 
-/* -------------------------------------------------------------------
-   7. Mobile Navigation Toggle
-   ------------------------------------------------------------------- */
+
 function initMobileNav() {
   const toggleBtn = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
@@ -708,9 +665,7 @@ function initMobileNav() {
   });
 }
 
-/* -------------------------------------------------------------------
-   8. Project Deep-Dive Modal Dossier (Triggered by Door Interiors)
-   ------------------------------------------------------------------- */
+
 const PROJECT_KEYS = ['jarvis', 'nova', 'boutique', 'backend'];
 let currentProjectId = 'jarvis';
 
@@ -1049,12 +1004,10 @@ function openProjectModal(projectId) {
   const data = PROJECT_DOSSIERS[projectId];
   const currentIndex = PROJECT_KEYS.indexOf(projectId);
 
-  // Update Topbar Breadcrumb & Footer Indicator
   if (breadcrumbTitle) breadcrumbTitle.textContent = data.filename;
   if (navIndicator) navIndicator.textContent = `${currentIndex + 1} of ${PROJECT_KEYS.length}`;
   if (githubBtn) githubBtn.href = data.githubUrl;
 
-  // Build Modal Body HTML
   modalBody.innerHTML = `
     <!-- Header Block -->
     <div class="modal-header-block">
@@ -1140,7 +1093,6 @@ function openProjectModal(projectId) {
     </div>
   `;
 
-  // Attach copy code listener
   const copyBtn = modalBody.querySelector('#modal-copy-code-btn');
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
@@ -1158,7 +1110,6 @@ function openProjectModal(projectId) {
     });
   }
 
-  // Open modal window
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -1185,13 +1136,11 @@ function initProjectModal() {
 
   if (!modal) return;
 
-  // Close handlers
   if (backdrop) backdrop.addEventListener('click', closeProjectModal);
   if (closeBtn) closeBtn.addEventListener('click', closeProjectModal);
   if (closeDot) closeDot.addEventListener('click', closeProjectModal);
   if (dismissBtn) dismissBtn.addEventListener('click', closeProjectModal);
 
-  // Keyboard navigation
   window.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('is-open')) return;
     if (e.key === 'Escape') {
@@ -1207,7 +1156,6 @@ function initProjectModal() {
     }
   });
 
-  // Next / Previous navigation buttons
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       const idx = PROJECT_KEYS.indexOf(currentProjectId);
