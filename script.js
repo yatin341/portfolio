@@ -882,7 +882,6 @@ function openProjectModal(projectId) {
     <!-- Header Block -->
     <div class="modal-header-block">
       <div class="modal-tag-row">
-        <span class="modal-badge-status"><i class="fa-solid fa-circle-dot"></i> ${data.status}</span>
         <span class="modal-badge-domain">// ${data.category}</span>
       </div>
       <h3 class="modal-title">${data.title}</h3>
