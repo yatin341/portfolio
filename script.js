@@ -937,21 +937,6 @@ function openProjectModal(projectId) {
       `).join('')}
     </div>
 
-    <!-- Verified Code Snippet Terminal -->
-    <div class="modal-section-heading">
-      <i class="fa-solid fa-code"></i> Verified Production Source Code
-    </div>
-    <div class="modal-code-wrapper">
-      <div class="modal-code-header">
-        <div class="modal-code-title">
-          <i class="fa-brands fa-python"></i> ${data.filename}
-        </div>
-        <button type="button" class="modal-copy-btn" id="modal-copy-code-btn">
-          <i class="fa-regular fa-copy"></i> Copy Code
-        </button>
-      </div>
-      <pre class="modal-code-block"><code>${data.codeSnippet}</code></pre>
-    </div>
 
     <!-- Tech Stack Arsenal Chips -->
     <div class="modal-section-heading">
